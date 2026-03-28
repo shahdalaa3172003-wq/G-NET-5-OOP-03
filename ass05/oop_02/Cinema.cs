@@ -1,54 +1,57 @@
-﻿using System;
+﻿using oop_03;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace oop_02
+namespace oop_03
 {
+   
     public class Cinema
     {
+        public string CinemaName { get; set; }
+        private Projector projector = new Projector();
         private Ticket[] tickets = new Ticket[20];
 
-        // Indexer
-        public Ticket this[int index]
+        public Cinema(string name)
         {
-            get
-            {
-                if (index >= 0 && index < tickets.Length)
-                    return tickets[index];
-                return null;
-            }
-            set
-            {
-                if (index >= 0 && index < tickets.Length)
-                    tickets[index] = value;
-            }
+            CinemaName = name;
         }
 
-        // Search by movie name
-        public Ticket GetByMovieName(string name)
-        {
-            foreach (var t in tickets)
-            {
-                if (t != null && t.MovieName == name)
-                    return t;
-            }
-            return null;
-        }
-
-        // Add ticket
-        public bool AddTicket(Ticket t)
+        public void AddTicket(Ticket t)
         {
             for (int i = 0; i < tickets.Length; i++)
             {
                 if (tickets[i] == null)
                 {
                     tickets[i] = t;
-                    return true;
+                    break;
                 }
             }
-            return false;
+        }
+
+        public void PrintAllTickets()
+        {
+            Console.WriteLine("========== All Tickets ==========");
+
+            foreach (var t in tickets)
+            {
+                if (t != null)
+                    Console.WriteLine(t);
+            }
+        }
+
+        public void OpenCinema()
+        {
+            Console.WriteLine("========== Cinema Opened ==========");
+            projector.Start();
+        }
+
+        public void CloseCinema()
+        {
+            Console.WriteLine("========== Cinema Closed ==========");
+            projector.Stop();
         }
     }
 }

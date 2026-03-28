@@ -5,55 +5,41 @@ using System.Text;
 using System.Threading.Tasks;
 
 
-namespace oop_02
+namespace oop_03
 {
     public class Ticket
+{
+    private static int counter = 0;
+
+    public string MovieName { get; set; }
+    public decimal Price { get; set; }
+    public int TicketId { get; }
+
+    public Ticket(string movieName, decimal price)
     {
-        private string movieName;
-        private double price;
+        if (price <= 0)
+            throw new Exception("Price must be > 0");
 
-        public string MovieName
-        {
-            get { return movieName; }
-            set
-            {
-                if (!string.IsNullOrEmpty(value))
-                    movieName = value;
-            }
-        }
+        MovieName = movieName;
+        Price = price;
 
-        public TicketType Type { get; set; }
-
-        public SeatLocation Seat { get; set; }
-
-        public double Price
-        {
-            get { return price; }
-            set
-            {
-                if (value > 0)
-                    price = value;
-            }
-        }
-
-        public double PriceAfterTax
-        {
-            get { return price * 1.14; }
-        }
-
-        private static int ticketCounter = 0;
-
-        public int TicketId { get; private set; }
-
-        public Ticket()
-        {
-            ticketCounter++;
-            TicketId = ticketCounter;
-        }
-
-        public static int GetTotalTicketsSold()
-        {
-            return ticketCounter;
-        }
+        counter++;
+        TicketId = counter;
     }
-}
+
+    public decimal PriceAfterTax
+    {
+        get { return Price * 1.14m; }
+    }
+
+    public static int GetTotalTickets()
+    {
+        return counter;
+    }
+
+    public override string ToString()
+    {
+        return $"Ticket #{TicketId} | {MovieName} | Price: {Price} | After Tax: {PriceAfterTax}";
+    }
+} }
+   
